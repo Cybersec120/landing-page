@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allah Shabazz El — Cloud Architect &amp; Security Engineer</title>
+<meta name="description" content="Cloud Architect & Security Engineer. AWS, Azure, Terraform, OSCP. Infrastructure as Code, IAM engineering, SOC operations, penetration testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg-raised:#161b22;
+    --panel:#1c2128;
+    --border:#30363d;
+    --border-bright:#3d444d;
+    --text:#c9d1d9;
+    --text-dim:#8b949e;
+    --text-bright:#f0f3f6;
+    --orange:#ff9900;
+    --orange-dim:#cc7a00;
+    --purple:#a371f7;
+    --green:#3fb950;
+    --red:#f85149;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', -apple-system, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--orange); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--orange); outline-offset:3px;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,17,23,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px;}
+  .nav-brand{font-family:var(--mono); font-weight:700; color:var(--text-bright); font-size:15px;}
+  .nav-brand span{color:var(--orange);}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:13px;}
+  .nav-links a{color:var(--text-dim);}
+  .nav-links a:hover{color:var(--orange); text-decoration:none;}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer;}
+
+  @media (max-width:720px){
+    .nav-links{
+      position:absolute; top:56px; left:0; right:0;
+      flex-direction:column; gap:0; background:var(--bg-raised);
+      border-bottom:1px solid var(--border);
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:320px;}
+    .nav-links a{padding:14px 24px; border-top:1px solid var(--border);}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(circle at 85% 0%, rgba(255,153,0,0.08), transparent 45%),
+      var(--bg);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .avatar-frame{
+    width:176px; height:176px;
+    border-radius:50%;
+    padding:4px;
+    background:conic-gradient(from 180deg, var(--orange), var(--purple), var(--orange));
+    flex-shrink:0;
+  }
+  .avatar-frame img{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    border:4px solid var(--bg);
+  }
+  .terminal-line{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--green);
+    margin-bottom:14px;
+  }
+  .terminal-line .prompt{color:var(--text-dim);}
+  .cursor{
+    display:inline-block; width:8px; height:16px;
+    background:var(--orange);
+    margin-left:2px;
+    animation:blink 1s step-end infinite;
+    vertical-align:-2px;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero h1{
+    font-family:var(--mono);
+    font-size:clamp(28px,4vw,42px);
+    font-weight:800;
+    color:var(--text-bright);
+    letter-spacing:-0.02em;
+    margin-bottom:8px;
+  }
+  .hero .role{
+    font-size:18px;
+    color:var(--orange);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero .pitch{
+    font-size:16px;
+    color:var(--text-dim);
+    max-width:560px;
+    margin-bottom:24px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px 18px;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+    margin-bottom:26px;
+  }
+  .hero-meta span{display:flex; align-items:center; gap:6px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--green); flex-shrink:0;}
+
+  .badge-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .badge{
+    font-family:var(--mono); font-size:12px; font-weight:600;
+    padding:7px 14px; border-radius:6px;
+    border:1px solid var(--border-bright);
+    color:var(--text);
+    background:var(--panel);
+    transition:border-color .15s, transform .15s;
+  }
+  .badge:hover{border-color:var(--orange); transform:translateY(-1px); text-decoration:none;}
+  .badge.accent{border-color:var(--orange-dim); color:var(--orange);}
+
+  @media (max-width:640px){
+    .hero{padding:64px 0 48px;}
+    .hero-grid{grid-template-columns:1fr; text-align:center; justify-items:center;}
+    .hero .pitch{margin-left:auto; margin-right:auto;}
+    .hero-meta{justify-content:center;}
+    .badge-row{justify-content:center;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--border);}
+  .section-tag{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    margin-bottom:6px;
+  }
+  .section-tag::before{content:'# '; color:var(--orange);}
+  h2{
+    font-family:var(--mono);
+    font-size:clamp(22px,3vw,28px);
+    color:var(--text-bright);
+    font-weight:700;
+    margin-bottom:32px;
+  }
+
+  /* ---------- TABLES ---------- */
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:8px;}
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  th{
+    text-align:left; font-family:var(--mono); font-size:12px;
+    text-transform:uppercase; letter-spacing:0.04em;
+    color:var(--text-dim); font-weight:600;
+    background:var(--bg-raised);
+    padding:13px 16px;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+  }
+  td{padding:14px 16px; border-bottom:1px solid var(--border); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--bg-raised);}
+  td a{font-weight:600;}
+  .tag{
+    display:inline-block; font-family:var(--mono); font-size:11px;
+    padding:2px 8px; border-radius:4px; margin:2px 4px 2px 0;
+    background:rgba(163,113,247,0.12); color:var(--purple);
+    border:1px solid rgba(163,113,247,0.3);
+  }
+  .tag.sev-high{background:rgba(248,81,73,0.12); color:var(--red); border-color:rgba(248,81,73,0.3);}
+  .tag.sev-medium{background:rgba(255,153,0,0.12); color:var(--orange); border-color:rgba(255,153,0,0.3);}
+
+  /* ---------- STACK CHIPS ---------- */
+  .chip-cloud{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-family:var(--mono); font-size:13px;
+    padding:8px 14px; border-radius:6px;
+    background:var(--panel); border:1px solid var(--border);
+    color:var(--text);
+  }
+
+  /* ---------- SOC LAB DEEP DIVE ---------- */
+  .soc-banner{
+    border:1px solid var(--border); border-radius:10px;
+    background:linear-gradient(135deg, rgba(255,153,0,0.06), rgba(163,113,247,0.06));
+    padding:28px; margin-bottom:28px;
+  }
+  .soc-banner p{color:var(--text-dim); font-size:15px;}
+  .diagram{
+    font-family:var(--mono); font-size:13px; line-height:1.7;
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:8px;
+    padding:24px; overflow-x:auto; white-space:pre; color:var(--text);
+    margin-bottom:28px;
+  }
+  .diagram .hl{color:var(--orange);}
+  .diagram .hl2{color:var(--purple);}
+
+  .defense-stack{
+    display:flex; flex-wrap:wrap; gap:8px;
+    font-family:var(--mono); font-size:12.5px;
+    margin-top:24px;
+  }
+  .defense-stack span{
+    padding:6px 12px; border-radius:5px;
+    background:rgba(63,185,80,0.1); color:var(--green);
+    border:1px solid rgba(63,185,80,0.25);
+  }
+
+  /* ---------- GITHUB STATS ---------- */
+  .stats-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  }
+  .stats-grid img{width:100%; border-radius:8px; border:1px solid var(--border); display:block;}
+  @media (max-width:680px){.stats-grid{grid-template-columns:1fr;}}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{text-align:center; padding-top:72px;}
+  .contact h2{margin-bottom:14px;}
+  .contact .pitch{color:var(--text-dim); max-width:520px; margin:0 auto 32px;}
+  .contact .badge-row{justify-content:center; margin-bottom:8px;}
+  footer{
+    padding:32px 0; text-align:center;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+  }
+  footer .heart{color:var(--orange);}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand">a.s.<span>el</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#certs">certs</a>
+      <a href="#projects">projects</a>
+      <a href="#soclab">soc-lab</a>
+      <a href="#stats">stats</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="avatar-frame">
+      <img src="assets/profile.png" alt="Portrait of Allah Shabazz El">
+    </div>
+    <div>
+      <div class="terminal-line"><span class="prompt">$</span> whoami<span class="cursor"></span></div>
+      <h1>Allah Shabazz El</h1>
+      <div class="role">Cloud Architect &amp; Security Engineer</div>
+      <p class="pitch">The bridge between stakeholders and engineers. I design and ship secure cloud infrastructure as code, build SOC detection coverage, and break things on purpose so others don't have to find out the hard way.</p>
+      <div class="hero-meta">
+        <span><span class="dot"></span>U.S. Army Veteran — 10-Point Disabled Veteran Preference</span>
+        <span><span class="dot"></span>Public Trust Eligible</span>
+        <span><span class="dot"></span>Available for engagements</span>
+      </div>
+      <div class="badge-row">
+        <a class="badge accent" href="mailto:contact@cybersecglobal.services">Email</a>
+        <a class="badge" href="https://github.com/Cybersec120" target="_blank" rel="noopener">GitHub</a>
+        <a class="badge" href="https://www.linkedin.com/in/allah-s-1596921b5/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="badge" href="https://www.credly.com/users/allah-shabazz-el.b661b4db" target="_blank" rel="noopener">Credly</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="certs">
+  <div class="wrap reveal">
+    <div class="section-tag">certifications</div>
+    <h2>Earned, maintained, verified</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Certification</th><th>Provider</th></tr></thead>
+        <tbody>
+          <tr><td>OSCP — Offensive Security Certified Professional</td><td>Offensive Security</td></tr>
+          <tr><td>AWS Certified Solutions Architect — Associate</td><td>Amazon Web Services</td></tr>
+          <tr><td>Azure Security Engineer Associate</td><td>Microsoft</td></tr>
+          <tr><td>Certified Kubernetes Administrator (CKA)</td><td>CNCF / Linux Foundation</td></tr>
+          <tr><td>Terraform Associate</td><td>HashiCorp</td></tr>
+          <tr><td>Certified Bug Bounty Hunter</td><td>Hack The Box</td></tr>
+          <tr><td>Linux Foundation Certified Systems Administrator (LFCS)</td><td>Linux Foundation</td></tr>
+          <tr><td>Google Cybersecurity Professional</td><td>Google</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap reveal">
+    <div class="section-tag">core-stack</div>
+    <h2>Tools I reach for</h2>
+    <div class="chip-cloud">
+      <span class="chip">Terraform</span><span class="chip">AWS</span><span class="chip">Azure</span>
+      <span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+      <span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Sentinel</span>
+      <span class="chip">Defender for Cloud</span><span class="chip">GuardDuty</span><span class="chip">Security Hub</span>
+      <span class="chip">CloudTrail</span><span class="chip">WAF</span><span class="chip">KQL</span>
+      <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Chaos Studio</span>
+      <span class="chip">Caido</span><span class="chip">Nmap</span><span class="chip">Metasploit</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="section-tag">portfolio — aws</div>
+    <h2>AWS Projects</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Project</th><th>Pillar Focus</th><th>Key Technologies</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/AWS-Architecting-with-AWS-Well-Architected-Framework-Project1" target="_blank" rel="noopener">Well-Architected — Operational Excellence</a></td>
+            <td>Ops Excellence</td>
+            <td>S3, CloudFront, CloudWatch, SNS, Lambda</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/AWS-Architecting-with-AWS-Well-Architected-Framework-Project2-IAM" target="_blank" rel="noopener">Well-Architected — Security (IAM Pipeline)</a></td>
+            <td>Security</td>
+            <td>IAM, EC2 Instance Profiles, Lambda Roles, IMDSv2, CloudTrail</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/aws-well-architected-wordpress-eks" target="_blank" rel="noopener">WordPress on EKS — Security Pillar</a></td>
+            <td>Security</td>
+            <td>EKS, IRSA, WAF v2, GuardDuty, KMS, Security Hub</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/aws-wordpress-security-audit" target="_blank" rel="noopener">WordPress Security Audit</a></td>
+            <td>Security</td>
+            <td>Prowler, ScoutSuite, CIS Benchmark mapping</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="section-tag">portfolio — azure</div>
+    <h2>Azure Projects</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Project</th><th>Pillar Focus</th><th>Key Technologies</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/IAM-Truth-Single-Source" target="_blank" rel="noopener">Enterprise IAM Platform</a></td>
+            <td>All 5 Pillars</td>
+            <td>Entra ID, Conditional Access, OIDC/SAML, Key Vault, Azure Policy</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/azure-secure-devops-pipeline-Single-Truth" target="_blank" rel="noopener">Secure DevOps Pipeline</a></td>
+            <td>Security / Ops</td>
+            <td>Private AKS, ACR, Key Vault, Hub-Spoke VNet, GitHub Actions OIDC</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/azure-aks-chaos-engineering-observability-stack" target="_blank" rel="noopener">AKS Chaos Engineering Platform</a></td>
+            <td>Reliability / Security</td>
+            <td>Chaos Studio, Prometheus, Grafana, App Gateway WAF v2, PostgreSQL</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Cybersec120/azure-soc-lab" target="_blank" rel="noopener">Azure SOC Lab — Cloud-Native Defense</a></td>
+            <td>Security / Ops</td>
+            <td>Microsoft Sentinel, Defender for Cloud, KQL Detections, NSG Flow Logs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="soclab">
+  <div class="wrap reveal">
+    <div class="section-tag">deep dive</div>
+    <h2>Azure SOC Lab — Latest Build</h2>
+    <div class="soc-banner">
+      <p>A cloud-native Security Operations Center deployed entirely in Terraform — simulating a production SOC environment running on Microsoft's full defense stack, end to end, no manual configuration.</p>
+    </div>
+
+    <div class="diagram">Dev Environment    ──► <span class="hl">attack simulation VM</span>
+Prod Environment   ──► <span class="hl2">Domain Controller + Member Server</span>
+                              │
+                  ┌───────────┴────────────┐
+                  │   Log Analytics          │
+                  │   + Microsoft Sentinel   │
+                  │   + Defender for Cloud   │
+                  └──────────────────────────┘</div>
+
+    <h3 style="font-family:var(--mono); font-size:15px; color:var(--text-bright); margin-bottom:14px;">Detection Coverage — 6 Custom KQL Rules</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Rule</th><th>MITRE ATT&amp;CK</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>Brute Force RDP</td><td>T1110 — Credential Access</td><td><span class="tag sev-high">High</span></td></tr>
+          <tr><td>New Local Admin Created</td><td>T1136.001 — Persistence</td><td><span class="tag sev-high">High</span></td></tr>
+          <tr><td>PowerShell Download Cradle</td><td>T1059.001 — Execution</td><td><span class="tag sev-medium">Medium</span></td></tr>
+          <tr><td>Scheduled Task Persistence</td><td>T1053.005 — Persistence</td><td><span class="tag sev-medium">Medium</span></td></tr>
+          <tr><td>Defender AV Tamper Attempt</td><td>T1562.001 — Defense Evasion</td><td><span class="tag sev-high">High</span></td></tr>
+          <tr><td>RDP Lateral Movement</td><td>T1021.001 — Lateral Movement</td><td><span class="tag sev-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="defense-stack">
+      <span>Defender for Servers P2</span>
+      <span>Defender for Key Vault</span>
+      <span>Defender for DNS</span>
+      <span>Defender for ARM</span>
+      <span>Sentinel SIEM</span>
+      <span>NSG Flow Logs + Traffic Analytics</span>
+      <span>IaaSAntimalware</span>
+      <span>Auto-Shutdown</span>
+      <span>Ingestion Spike Alerts</span>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="wrap reveal">
+    <div class="section-tag">live</div>
+    <h2>GitHub Stats</h2>
+    <div class="stats-grid">
+      <img src="https://github-readme-stats.vercel.app/api?username=Cybersec120&show_icons=true&theme=dark&hide_border=true&bg_color=0d1117&title_color=FF9900&icon_color=FF9900&text_color=c9d1d9&count_private=true" alt="GitHub stats for Cybersec120" loading="lazy">
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Cybersec120&layout=compact&theme=dark&hide_border=true&bg_color=0d1117&title_color=FF9900&text_color=c9d1d9" alt="Top languages for Cybersec120" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact">
+    <div class="section-tag" style="justify-content:center; display:flex;"># contact</div>
+    <h2>Let's build something secure</h2>
+    <p class="pitch">Available for cloud security consulting, Terraform IaC delivery, penetration testing, and SOC engineering engagements.</p>
+    <div class="badge-row">
+      <a class="badge accent" href="mailto:contact@cybersecglobal.services">contact@cybersecglobal.services</a>
+      <a class="badge" href="https://github.com/Cybersec120" target="_blank" rel="noopener">github.com/Cybersec120</a>
+      <a class="badge" href="https://www.linkedin.com/in/allah-s-1596921b5/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Building secure, resilient infrastructure <span class="heart">—</span> one Terraform module at a time.
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
